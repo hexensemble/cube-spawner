@@ -7,8 +7,10 @@ use bevy_framepace::*;
 use rand::prelude::*;
 
 const FPS_CAP: f64 = 30.0;
-const CUBE_SOUND: &str = "cube.wav";
+
+const CUBE_SOUND: &str = "sounds/cube.wav";
 const CUBE_DESPAWN_TIME: f32 = 5.0;
+
 const CAMERA_ANGULAR_SPEED: f32 = 1.0;
 
 fn main() {
