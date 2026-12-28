@@ -11,6 +11,8 @@ const FPS_CAP: f64 = 30.0;
 const CUBE_SOUND: &str = "sounds/cube.wav";
 const CUBE_DESPAWN_TIME: f32 = 5.0;
 
+const FONT_SIZE: f32 = 10.0;
+
 const CAMERA_ANGULAR_SPEED: f32 = 1.0;
 
 fn main() {
@@ -82,27 +84,34 @@ fn setup_world(
 }
 
 fn setup_ui(mut commands: Commands) {
+    let font = TextFont {
+        font_size: FontSize::Px(FONT_SIZE),
+        ..default()
+    };
+
     commands
         .spawn(Node {
             position_type: PositionType::Absolute,
-            top: px(50.0),
-            left: px(50.0),
+            top: px(25.0),
+            left: px(25.0),
             flex_direction: FlexDirection::Column,
             row_gap: px(5.0),
             ..default()
         })
         .with_children(|parent| {
             parent
-                .spawn(Text::new("Cube Count: "))
-                .with_child((TextSpan::default(), CubeCountText));
+                .spawn((Text::new("Cube Count: "), font.clone()))
+                .with_child((TextSpan::default(), font.clone(), CubeCountText));
 
             parent
-                .spawn(Text::new("FPS: "))
-                .with_child((TextSpan::default(), FPSText));
+                .spawn((Text::new("FPS: "), font.clone()))
+                .with_child((TextSpan::default(), font.clone(), FPSText));
 
-            parent.spawn(Text::new("Press Space to spawn a cube"));
+            parent.spawn((Text::new("Press Space to spawn a cube"), font.clone()));
 
-            parent.spawn(Text::new("Press A or D to pan"));
+            parent.spawn((Text::new("Press A or D to pan"), font.clone()));
+
+            parent.spawn((Text::new("Press Esc to quit"), font));
         });
 }
 
