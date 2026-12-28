@@ -36,6 +36,7 @@ fn main() {
                 move_camera,
                 update_cube_count_text,
                 update_fps_text,
+                quit_game,
             ),
         )
         .add_observer(spawn_cube)
@@ -250,5 +251,14 @@ fn update_fps_text(spans: Query<&mut TextSpan, With<FPSText>>, diagnostics: Res<
         {
             **span = format!("{:.0}", value);
         }
+    }
+}
+
+fn quit_game(
+    keyboard_input: Res<ButtonInput<KeyCode>>,
+    mut message_writer: MessageWriter<AppExit>,
+) {
+    if keyboard_input.just_pressed(KeyCode::Escape) {
+        message_writer.write(AppExit::Success);
     }
 }
