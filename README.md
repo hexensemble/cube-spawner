@@ -4,7 +4,7 @@ Cubes with physics in a 3D scene. Built with Rust and Bevy. 🧊
 
 <br>
 
-https://github.com/user-attachments/assets/d714df1b-6322-41e7-91df-a8619a12a94a
+https://github.com/user-attachments/assets/ee575603-8c1e-4277-8920-c2b926a24c7f
 
 <br>
 
